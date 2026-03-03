@@ -1,5 +1,6 @@
 package com.example;
 
+import org.junit.Before;
 import org.junit.Test;
 import org.mockito.Mockito;
 
@@ -9,28 +10,28 @@ import static org.junit.Assert.assertEquals;
 
 public class AlexTest {
 
-    @Test
-    public void getKittens_returnsZero() throws Exception {
-        Feline feline = Mockito.mock(Feline.class);
-        Alex alex = new Alex(feline);
+    private Feline feline;
+    private Alex alex;
 
+    @Before
+    public void setUp() throws Exception {
+        feline = Mockito.mock(Feline.class);
+        alex = new Alex(feline);
+    }
+
+    @Test
+    public void getKittensReturnsZero() {
         assertEquals(0, alex.getKittens());
     }
 
     @Test
-    public void getFriends_returnsExpectedFriends() throws Exception {
-        Feline feline = Mockito.mock(Feline.class);
-        Alex alex = new Alex(feline);
-
+    public void getFriendsReturnsExpectedFriends() {
         List<String> expected = List.of("Марти", "Глория", "Мелман");
         assertEquals(expected, alex.getFriends());
     }
 
     @Test
-    public void getPlaceOfLiving_returnsNYZoo() throws Exception {
-        Feline feline = Mockito.mock(Feline.class);
-        Alex alex = new Alex(feline);
-
+    public void getPlaceOfLivingReturnsNYZoo() {
         assertEquals("Нью-Йоркский зоопарк", alex.getPlaceOfLiving());
     }
 }

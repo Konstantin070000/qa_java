@@ -30,7 +30,7 @@ public class LionParametrizedTest {
     }
 
     @Test
-    public void doesHaveMane_returnsExpectedValue() throws Exception {
+    public void doesHaveManeReturnsExpectedValue() throws Exception {
         Feline feline = Mockito.mock(Feline.class);
         Lion lion = new Lion(sex, feline);
 

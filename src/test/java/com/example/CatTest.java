@@ -8,13 +8,13 @@ import static org.junit.Assert.assertEquals;
 public class CatTest {
 
     @Test
-    public void getSound_returnsMeow() {
+    public void getSoundReturnsMeow() {
         Cat cat = new Cat(new Feline());
         assertEquals("Мяу", cat.getSound());
     }
 
     @Test
-    public void getFood_returnsMeatFood() throws Exception {
+    public void getFoodReturnsMeatFood() throws Exception {
         Cat cat = new Cat(new Feline());
 
         List<String> expected = List.of("Животные", "Птицы", "Рыба");

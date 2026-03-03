@@ -10,7 +10,7 @@ import static org.junit.Assert.*;
 public class LionTest {
 
     @Test
-    public void constructor_invalidSex_throwException() {
+    public void constructorInvalidSex_throwException() {
         Feline feline = Mockito.mock(Feline.class);
 
         Exception ex = assertThrows(
@@ -25,18 +25,28 @@ public class LionTest {
     }
 
     @Test
-    public void getKittens_returnsValueFromFeline() throws Exception {
+    public void getKittensReturnsValueFromFeline() throws Exception {
         Feline feline = Mockito.mock(Feline.class);
         Mockito.when(feline.getKittens()).thenReturn(5);
 
         Lion lion = new Lion("Самец", feline);
 
         assertEquals(5, lion.getKittens());
+    }
+
+    @Test
+    public void getKittensCallsFelineGetKittens() throws Exception {
+        Feline feline = Mockito.mock(Feline.class);
+        Mockito.when(feline.getKittens()).thenReturn(5);
+
+        Lion lion = new Lion("Самец", feline);
+        lion.getKittens();
+
         Mockito.verify(feline).getKittens();
     }
 
     @Test
-    public void getFood_returnsValueFromFeline() throws Exception {
+    public void getFoodReturnsValueFromFeline() throws Exception {
         Feline feline = Mockito.mock(Feline.class);
 
         List<String> expected = List.of("Животные", "Птицы", "Рыба");

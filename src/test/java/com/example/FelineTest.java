@@ -8,25 +8,25 @@ import static org.junit.Assert.assertEquals;
 public class FelineTest {
 
     @Test
-    public void getFamily_returnsFelineFamily() {
+    public void getFamilyReturnsFelineFamily() {
         Feline feline = new Feline();
         assertEquals("Кошачьи", feline.getFamily());
     }
 
     @Test
-    public void getKittens_withoutParams_returnsOne() {
+    public void getKittensWithoutParams_returnsOne() {
         Feline feline = new Feline();
         assertEquals(1, feline.getKittens());
     }
 
     @Test
-    public void getKittens_withParams_returnsSameValue() {
+    public void getKittensWithParams_returnsSameValue() {
         Feline feline = new Feline();
         assertEquals(3, feline.getKittens(3));
     }
 
     @Test
-    public void eatMeat_returnsPredatorFood() throws Exception {
+    public void eatMeatReturnsPredatorFood() throws Exception {
         Feline feline = new Feline();
 
         List<String> expected = List.of("Животные", "Птицы", "Рыба");
